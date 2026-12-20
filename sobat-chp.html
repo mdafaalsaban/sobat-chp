@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Sobat CHP – Pendamping Cegah, Hentikan, Pulihkan</title>
+<meta name="claude:search" content="Chatbot pendamping untuk mahasiswa yang ingin menghindari atau keluar dari jerat pinjaman online. Pengguna dituntun lewat tiga tahap (cegah, hentikan, pulihkan) dan memakai kalkulator biaya efektif, daftar periksa sebelum berutang, inventarisasi utang, serta perencana anggaran. Tampilan seperti buku kas bergaris dengan pita tiga tahap berwarna hijau, kuning, dan merah bata. Mirip aplikasi literasi keuangan syariah.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&family=Amiri&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2ee;--paper:#fbfcf8;--ink:#16261d;--mut:#5b6e62;--line:#d5e0d6;--g:#1f5a41;--gd:#143d2c;--y:#e6b43c;--r:#c4512d;--bot:#fbfcf8;--me:#1f5a41;--meink:#f6fbf6;--rule:#e4ece4;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a14;--paper:#18261d;--ink:#e9f2ea;--mut:#9db3a4;--line:#2a3d31;--g:#4fa57c;--gd:#0d1f16;--y:#e6b43c;--r:#e07a55;--bot:#18261d;--me:#2c7d58;--meink:#f4fbf6;--rule:#21322794;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a14;--paper:#18261d;--ink:#e9f2ea;--mut:#9db3a4;--line:#2a3d31;--g:#4fa57c;--gd:#0d1f16;--y:#e6b43c;--r:#e07a55;--bot:#18261d;--me:#2c7d58;--meink:#f4fbf6;--rule:#21322794;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Figtree,system-ui,"Segoe UI",sans-serif}
+.app{height:100%;max-width:600px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg);border-inline:1px solid var(--line)}
+header{background:var(--gd);color:#f1f7f2;padding:14px 16px 0}
+.top{display:flex;align-items:center;gap:12px}
+.av{width:42px;height:42px;border-radius:12px 12px 12px 3px;background:var(--y);color:#2b2108;display:grid;place-items:center;font:700 17px "Bricolage Grotesque",sans-serif}
+h1{font:700 19px/1.2 "Bricolage Grotesque",sans-serif;margin:0}
+.sub{font-size:13px;opacity:.78}
+.sp{flex:1}
+.ic{background:#ffffff1f;border:0;color:inherit;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px}
+.ic:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.tabs{display:flex;margin:14px -16px 0}
+.tabs div{flex:1;text-align:center;padding:8px 4px 9px;font-size:13px;font-weight:600;color:#f1f7f2b3;border-top:4px solid #ffffff26;transition:.3s}
+.tabs div.on{color:#fff;background:#ffffff14}
+.tabs .t1.on{border-color:#6fcf9d}.tabs .t2.on{border-color:var(--y)}.tabs .t3.on{border-color:#ef8d69}
+#chat{flex:1;overflow-y:auto;padding:16px 14px 6px;display:flex;flex-direction:column;gap:10px;background-image:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}
+.m{max-width:88%;padding:11px 14px;border-radius:18px;animation:in .25s ease-out;overflow-wrap:anywhere}
+.bot{background:var(--bot);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.me{background:var(--me);color:var(--meink);border-bottom-right-radius:4px;align-self:flex-end}
+.m p{margin:0 0 8px}.m p:last-child{margin:0}
+.m b{font-weight:600}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.typ{display:flex;gap:5px;padding:14px}.typ i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:b 1s infinite}.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-4px);opacity:.4}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start;max-width:96%}
+.chips button{font:500 14px Figtree,sans-serif;background:var(--paper);color:var(--g);border:1.5px solid var(--g);border-radius:99px;padding:8px 14px;cursor:pointer;transition:.15s}
+.chips button:hover{background:var(--g);color:var(--meink)}
+.wide{max-width:96%;width:96%}
+.wide h4{font:700 16px "Bricolage Grotesque",sans-serif;margin:0 0 4px}
+.wide label{display:block;font-size:13.5px;color:var(--mut);margin:8px 0 0}
+input[type=number],input[type=text]{width:100%;font:500 16px Figtree,sans-serif;padding:9px 11px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:3px}
+.go{font:600 15px Figtree,sans-serif;margin-top:12px;background:var(--g);color:var(--meink);border:0;border-radius:8px;padding:10px 18px;cursor:pointer}
+.go.alt{background:transparent;color:var(--g);border:1.5px solid var(--g);margin-left:6px}
+.out{margin-top:12px}
+.out:empty{display:none}
+.res{border-left:5px solid var(--g);background:var(--bg);padding:10px 12px;border-radius:0 8px 8px 0}
+.res.warn{border-color:var(--r)}.res.mid{border-color:var(--y)}
+.big{font:700 24px "Bricolage Grotesque",sans-serif}
+.step{display:flex;gap:10px;margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line)}
+.step>b{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font:700 13px "Bricolage Grotesque",sans-serif;color:#fff;background:var(--g)}
+.step.k2>b{background:var(--y);color:#2b2108}.step.k3>b{background:var(--r)}
+.step p{margin:2px 0}.step small{color:var(--mut);display:block}
+.q{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px dashed var(--line);font-size:14.5px}
+.q span{flex:1}.q label{display:inline-flex;gap:4px;margin:0;align-items:center;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{padding:5px 4px;text-align:left;border-bottom:1px solid var(--line)}
+.inv input{padding:7px 8px;font-size:14px;margin:0}
+.bar{height:9px;border-radius:5px;background:var(--line);margin:3px 0 9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.ar{font:400 26px/1.9 Amiri,"Traditional Arabic",serif;direction:rtl;text-align:center;margin:4px 0}
+.src{font-size:13px;color:var(--mut);text-align:center}
+.note{font-size:13px;color:var(--mut)}
+form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line);background:var(--paper)}
+form input{flex:1;margin:0;border-radius:99px;padding:11px 16px}
+form button{width:46px;border:0;border-radius:50%;background:var(--y);color:#2b2108;font-size:18px;font-weight:700;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.m,.typ i{animation:none}}
+@media (max-width:420px){h1{font-size:17px}.m{max-width:94%}.q{flex-direction:column;align-items:flex-start;gap:4px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="top">
+    <div class="av" aria-hidden="true">CHP</div>
+    <div><h1>Sobat CHP</h1><div class="sub">Pendamping mahasiswa agar tidak terjerat pinjol</div></div>
+    <div class="sp"></div>
+    <button class="ic" id="th" aria-label="Ganti tema terang atau gelap">◐</button>
+  </div>
+  <div class="tabs" aria-label="Tiga tahap"><div class="t1" id="t1">Cegah</div><div class="t2" id="t2">Hentikan</div><div class="t3" id="t3">Pulihkan</div></div>
+</header>
+<main id="chat" aria-live="polite"></main>
+<form id="f" autocomplete="off"><input type="text" id="in" placeholder="Ketik pertanyaanmu, misalnya “hitung bunga”" aria-label="Pesan"><button aria-label="Kirim">➤</button></form>
+</div>
+<script>
+const $=s=>document.querySelector(s),chat=$('#chat');
+const E=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
+const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const pc=n=>n.toLocaleString('id-ID',{maximumFractionDigits:1})+'%';
+const sc=()=>chat.scrollTo({top:chat.scrollHeight,behavior:'smooth'});
+function tab(n){['t1','t2','t3'].forEach((id,i)=>$('#'+id).classList.toggle('on',i+1===n))}
+function typing(){const t=E('div','m bot typ');t.innerHTML='<i></i><i></i><i></i>';chat.append(t);sc();return t}
+function bot(h,cb,wide,d){const t=typing();setTimeout(()=>{t.remove();const m=E('div','m bot'+(wide?' wide':''));m.innerHTML=h;chat.append(m);sc();cb&&cb(m)},d||550)}
+function me(x){const m=E('div','m me');m.textContent=x;chat.append(m);sc()}
+function chips(a){document.querySelectorAll('.chips').forEach(x=>x.remove());const w=E('div','chips');a.forEach(([l,f])=>{const b=E('button');b.type='button';b.textContent=l;b.onclick=()=>{w.remove();me(l);f()};w.append(b)});chat.append(w);sc()}
+const step=(c,k,t,x,d)=>`<div class="step k${k}"><b>${c}</b><div><strong>${t}</strong><p>${x}</p><small>${d}</small></div></div>`;
+const MENU=()=>chips([['Aku belum berutang',cegah],['Aku sedang terjerat',hentikan],['Aku ingin pulih',pulihkan],['Alat bantu',alat],['Dalil utama',dalil]]);
+const TOOLS=()=>chips([['Kalkulator biaya',calc],['Daftar periksa',check],['Catat utangku',inv],['Rencana anggaran',budget],['Kembali ke menu',()=>bot('Silakan pilih lagi.',MENU)]]);
+
+function start(){tab(0);bot('<p>Halo, aku <b>Sobat CHP</b>. Aku membantu mahasiswa <b>mencegah</b>, <b>menghentikan</b>, dan <b>memulihkan diri</b> dari jerat pinjaman online, dengan tuntunan Al-Qur’an dan alat hitung sederhana.</p><p class="note">Aku bukan fatwa dan bukan nasihat hukum. Angka yang kamu isi hanya diproses di perangkatmu dan tidak disimpan.</p><p>Kamu sedang berada di tahap yang mana?</p>',MENU,0,700)}
+
+function cegah(){tab(1);bot('<p>Bagus, mencegah jauh lebih ringan daripada memulihkan. Empat langkahnya:</p>'+
+step('C1',1,'Pilah kebutuhan dan keinginan','Bagi pengeluaran menjadi primer, sekunder, dan tersier, lalu batasi yang tersier.','QS. Al-Isra: 26–27; QS. Al-Furqan: 67')+
+step('C2',1,'Susun anggaran dan dana darurat','Catat pemasukan dan pengeluaran tiap bulan, lalu evaluasi dengan siklus PDCA.','QS. Al-Hasyr: 18')+
+step('C3',1,'Periksa dulu sebelum berutang','Jawab tujuh pertanyaan: kebutuhan, akad, biaya total, perizinan, rencana bayar.','QS. Al-Baqarah: 282; QS. Al-Hujurat: 6')+
+step('C4',1,'Cari alternatif tanpa riba','Keluarga, beasiswa dan keringanan biaya, dana kebajikan, atau pinjaman kebajikan (<i>qardhul hasan</i>).','QS. Al-Baqarah: 245; QS. Al-Ma’idah: 2'),
+()=>chips([['Jalankan daftar periksa',check],['Rencana anggaran',budget],['Hitung biaya pinjaman',calc],['Menu',()=>bot('Silakan pilih lagi.',MENU)]]),1)}
+
+function hentikan(){tab(2);bot('<p>Terima kasih sudah mau mencari jalan keluar. Tenang, kita jalani satu per satu. Yang dibutuhkan adalah langkah berurutan, bukan panik.</p>'+
+step('H1',2,'Berhenti menambah pinjaman baru','Menutup utang dengan utang baru memperdalam lubang.','QS. Al-Baqarah: 195')+
+step('H2',2,'Catat semua utang dalam satu daftar','Pokok, total biaya, tenor, dan jatuh tempo.','QS. Al-Baqarah: 282')+
+step('H3',2,'Dahulukan pokok dan tentukan urutan bayar','Pisahkan pokok dari tambahan. Tambahan yang sudah diperjanjikan dibicarakan dengan pemberi pinjaman, dan bila ragu dikonsultasikan ke ulama atau pendamping syariah.','QS. Al-Baqarah: 278–279')+
+step('H4',2,'Bicara jujur dan minta keringanan','Sampaikan kemampuan bayarmu yang nyata dan ajukan penjadwalan ulang.','QS. Al-Baqarah: 280')+
+step('H5',2,'Lindungi dirimu dari penagihan yang menekan','Simpan bukti, ceritakan ke orang tepercaya atau konseling kampus, dan gunakan kanal pengaduan resmi, misalnya Kontak OJK 157.','QS. Al-Hujurat: 11–12')+
+'<p class="note" style="margin-top:10px">Kebutuhan pokok seperti makan dan tempat tinggal tidak boleh dikorbankan untuk membayar cicilan.</p>',
+()=>chips([['Catat utangku',inv],['Hitung biaya pinjaman',calc],['Lanjut ke tahap pulih',pulihkan],['Menu',()=>bot('Silakan pilih lagi.',MENU)]]),1)}
+
+function pulihkan(){tab(3);bot('<p>Pulih itu proses, dan kamu tidak harus menjalaninya sendirian.</p>'+
+step('P1',3,'Pulihkan hati dan pikiran','Bicara dengan konselor kampus. Dzikir dan ibadah menenangkan, tetapi tidak menggantikan bantuan profesional.','QS. Ar-Ra’d: 28; QS. Az-Zumar: 53')+
+step('P2',3,'Cari teman pendamping','Dukungan sebaya yang menjaga rahasia dan tidak menghakimi.','QS. Al-Hujurat: 10; QS. Al-Ma’idah: 2')+
+step('P3',3,'Bertobat dan perbaiki pola','Berhenti, selesaikan pokok, dan bertekad tidak mengulang.','QS. Ali Imran: 135')+
+step('P4',3,'Bangun kebiasaan sehat','Pantau tiap bulan: nol pinjaman baru, dana darurat bertambah, catatan rutin.','QS. Al-Furqan: 67')+
+'<p style="margin-top:10px">Kalau tekanan membuatmu berpikir untuk menyakiti diri, segera hubungi orang yang kamu percaya, tenaga kesehatan jiwa, atau layanan darurat 112. Kamu berharga dan masalah utang selalu punya jalan keluar.</p>',
+()=>chips([['Rencana anggaran',budget],['Daftar periksa',check],['Menu',()=>bot('Silakan pilih lagi.',MENU)]]),1)}
+
+function alat(){bot('Pilih alat yang ingin kamu pakai:',TOOLS)}
+
+function calc(){bot(`<h4>Kalkulator biaya efektif</h4><p class="note">Lihat berapa biaya pinjaman jika dihitung per tahun.</p>
+<label>Pokok pinjaman (Rp)<input type="number" inputmode="numeric" id="cp" placeholder="1000000"></label>
+<label>Total biaya: bunga, admin, dan lainnya (Rp)<input type="number" inputmode="numeric" id="cb" placeholder="200000"></label>
+<label>Tenor (hari)<input type="number" inputmode="numeric" id="ct" placeholder="14"></label>
+<button class="go" type="button">Hitung</button><div class="out"></div>`,m=>{
+m.querySelector('.go').onclick=()=>{const p=+m.querySelector('#cp').value,b=+m.querySelector('#cb').value,t=+m.querySelector('#ct').value,o=m.querySelector('.out');
+if(!(p>0&&b>=0&&t>0)){o.innerHTML='<div class="res mid">Isi pokok, total biaya, dan tenor dengan angka yang benar.</div>';return}
+const d=b/p/t,y=d*365,x=d/0.001;
+o.innerHTML=`<div class="res ${x>1?'warn':''}"><div class="big">${pc(y*100)} per tahun</div><div>${pc(d*100)} per hari. Total yang dibayar ${rp(p+b)}.</div>
+<p style="margin-top:8px">${x>1?`Ini sekitar <b>${x.toLocaleString('id-ID',{maximumFractionDigits:1})} kali</b> batas OJK untuk pinjaman konsumtif jangka pendek (0,1% per hari sejak 2026). Penyelenggara berizin tidak boleh melampauinya, jadi periksa perizinannya lewat kanal resmi OJK (Kontak OJK 157) dan pertimbangkan untuk tidak melanjutkan.`:'Masih di bawah batas OJK 0,1% per hari. Tetap pastikan ini kebutuhan mendesak dan kamu mampu melunasi dari penghasilan rutin, bukan dari pinjaman baru.'}</p></div>
+<p class="note">Batas mengacu pada SEOJK 19/SEOJK.06/2023; cek nilai terbaru di ojk.go.id. Pelunasan pokok didahulukan (QS. Al-Baqarah: 279).</p>`;sc()}},1)}
+
+const QS=['Dana ini untuk kebutuhan yang benar-benar mendesak (primer atau sekunder).','Penyelenggara terdaftar atau berizin di OJK.','Aku sudah membaca seluruh perjanjian dan tahu total yang harus dibayar.','Aku sudah menghitung biaya efektif tahunannya.','Aku bisa melunasi dari penghasilan atau uang kiriman rutin, bukan dari pinjaman baru.','Aku sudah mencatat pinjaman ini dan memberi tahu orang yang kupercaya.','Alternatif tanpa riba (keluarga, beasiswa, dana kebajikan) sudah kucoba lebih dulu.'];
+function check(){tab(1);bot('<h4>Daftar periksa sebelum berutang</h4><p class="note">Jawab jujur. Satu jawaban “Tidak” cukup untuk menunda.</p>'+QS.map((q,i)=>`<div class="q"><span>${q}</span><span style="flex:none"><label><input type="radio" name="q${i}" value="1">Ya</label> <label><input type="radio" name="q${i}" value="0">Tidak</label></span></div>`).join('')+'<button class="go" type="button">Lihat hasil</button><div class="out"></div>',m=>{
+m.querySelector('.go').onclick=()=>{const o=m.querySelector('.out');const no=[];let ans=0;QS.forEach((q,i)=>{const v=m.querySelector(`input[name=q${i}]:checked`);if(v){ans++;if(v.value==='0')no.push(q)}});
+if(ans<QS.length){o.innerHTML='<div class="res mid">Jawab ketujuh pertanyaan dulu ya.</div>';return}
+o.innerHTML=no.length?`<div class="res warn"><b>Tunda dulu.</b> Yang belum terpenuhi:<ul>${no.map(x=>`<li>${x}</li>`).join('')}</ul>Bicarakan dengan orang yang kamu percaya. Mengetahui dan mencatat utang adalah tuntunan QS. Al-Baqarah: 282.</div>`:'<div class="res"><b>Lampu hijau.</b> Semua syarat terpenuhi. Tetap catat pinjamanmu dan pastikan tidak ada tambahan yang tidak kamu pahami.</div>';sc()}},1)}
+
+function inv(){tab(2);const row=()=>'<tr class="inv"><td><input type="text" placeholder="Nama" aria-label="Nama"></td><td><input type="number" placeholder="Pokok" aria-label="Pokok"></td><td><input type="number" placeholder="Biaya" aria-label="Biaya"></td><td><input type="number" placeholder="Hari" aria-label="Tenor"></td></tr>';
+bot('<h4>Catat utangku</h4><p class="note">Isi pokok, total biaya, dan tenor. Aku urutkan dari biaya efektif tertinggi.</p><table><thead><tr><th>Nama</th><th>Pokok</th><th>Biaya</th><th>Hari</th></tr></thead><tbody>'+row()+row()+row()+'</tbody></table><button class="go alt" type="button" style="margin-left:0">Tambah baris</button><button class="go" type="button" style="margin-left:6px">Urutkan</button><div class="out"></div>',m=>{
+const tb=m.querySelector('tbody'),bs=m.querySelectorAll('.go');bs[0].onclick=()=>tb.insertAdjacentHTML('beforeend',row());
+bs[1].onclick=()=>{const o=m.querySelector('.out');const L=[...tb.rows].map(r=>{const i=r.querySelectorAll('input');return{n:i[0].value||'Tanpa nama',p:+i[1].value,b:+i[2].value,t:+i[3].value}}).filter(x=>x.p>0&&x.t>0).map(x=>({...x,y:x.b/x.p/x.t*365})).sort((a,c)=>c.y-a.y);
+if(!L.length){o.innerHTML='<div class="res mid">Isi minimal satu baris lengkap (pokok dan tenor).</div>';return}
+const tot=L.reduce((s,x)=>s+x.p+x.b,0);
+o.innerHTML=`<div class="res"><b>Urutan perhatian:</b><table><tbody>${L.map((x,i)=>`<tr><td>${i+1}</td><td>${x.n}</td><td>${rp(x.p+x.b)}</td><td>${pc(x.y*100)}/th</td></tr>`).join('')}</tbody></table><p style="margin-top:8px">Total kewajiban ${rp(tot)}. Dahulukan pokok, bicarakan penjadwalan dengan pemberi pinjaman, dan jangan ambil pinjaman baru untuk menutupnya.</p></div><p class="note">Ini alat bantu hitung, bukan fatwa atau nasihat hukum.</p>`;sc()}},1)}
+
+function budget(){tab(1);bot('<h4>Rencana anggaran seimbang (<i>qawam</i>)</h4><p class="note">Contoh pembagian ilustratif. Sesuaikan dengan kondisimu.</p><label>Uang kiriman atau penghasilan per bulan (Rp)<input type="number" inputmode="numeric" placeholder="2000000"></label><button class="go" type="button">Buat rencana</button><div class="out"></div>',m=>{
+m.querySelector('.go').onclick=()=>{const v=+m.querySelector('input').value,o=m.querySelector('.out');if(!(v>0)){o.innerHTML='<div class="res mid">Isi nominal yang benar.</div>';return}
+const P=[['Makan dan transportasi',55],['Keperluan kuliah',10],['Dana darurat',10],['Infak dan sedekah',2.5],['Keinginan terkontrol',12.5],['Pelunasan pokok (jika ada)',10]];
+o.innerHTML=P.map(([n,x])=>`<div><b>${n}</b> – ${rp(v*x/100)} (${pc(x)})<div class="bar"><i style="width:${x}%"></i></div></div>`).join('')+'<p class="note">Target awal dana darurat: satu bulan kebutuhan pokok. Hindari <i>israf</i> dengan membatasi pos keinginan (QS. Al-Isra: 26–27).</p>';sc()}},1)}
+
+function dalil(){const D=[['وَأَحَلَّ اللَّهُ الْبَيْعَ وَحَرَّمَ الرِّبَا','QS. Al-Baqarah [2]: 275','Allah menghalalkan jual beli dan mengharamkan riba.'],['وَلَا تُبَذِّرْ تَبْذِيرًا','QS. Al-Isra [17]: 26','Janganlah kamu menghamburkan hartamu secara boros.'],['وَكَانَ بَيْنَ ذَلِكَ قَوَامًا','QS. Al-Furqan [25]: 67','Pertengahan di antara berlebihan dan kikir.'],['وَإِن كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَىٰ مَيْسَرَةٍ','QS. Al-Baqarah [2]: 280','Jika orang yang berutang dalam kesulitan, berilah tangguh sampai ia lapang.'],['وَلَا تُلْقُوا بِأَيْدِيكُمْ إِلَى التَّهْلُكَةِ','QS. Al-Baqarah [2]: 195','Janganlah menjatuhkan dirimu sendiri ke dalam kebinasaan.'],['فَإِنَّ مَعَ الْعُسْرِ يُسْرًا','QS. Al-Insyirah [94]: 5','Sesungguhnya bersama kesulitan ada kemudahan.']];
+bot('<p>Enam dalil yang menjadi pegangan model ini:</p>'+D.map(d=>`<div class="step" style="display:block"><div class="ar">${d[0]}</div><div class="src"><b>${d[1]}</b><br>${d[2]}</div></div>`).join('')+'<p class="note" style="margin-top:10px">Terjemahan berupa makna. Rujuk Al-Qur’an dan Terjemahnya (Kemenag) untuk teks lengkap.</p>',()=>chips([['Menu',()=>bot('Silakan pilih lagi.',MENU)]]),1)}
+
+const route=t=>{const s=t.toLowerCase();
+if(/bunuh diri|mengakhiri hidup|ingin mati|menyakiti diri|self.?harm/.test(s))return bot('<p>Terima kasih sudah berani bercerita. Rasa sakitmu nyata dan kamu tidak sendirian. Tolong segera hubungi orang yang kamu percaya, tenaga kesehatan jiwa, atau layanan darurat 112, dan jangan sendirian malam ini.</p><p>Soal utang, selalu ada jalan yang bisa dicari bersama. Kalau mau, kita bisa bicarakan langkah pertamanya pelan-pelan.</p>',()=>chips([['Aku sedang terjerat',hentikan],['Aku ingin pulih',pulihkan]]));
+if(/hitung|bunga|biaya|efektif/.test(s))return calc();
+if(/periksa|cek|sebelum/.test(s))return check();
+if(/anggaran|budget|uang saku|kiriman/.test(s))return budget();
+if(/catat|daftar utang|inventaris/.test(s))return inv();
+if(/tagih|teror|dc|terjerat|gali lubang|nunggak|telat/.test(s))return hentikan();
+if(/pulih|stres|cemas|malu|sedih|takut|putus asa/.test(s))return pulihkan();
+if(/cegah|belum/.test(s))return cegah();
+if(/dalil|ayat|hadis|riba/.test(s))return dalil();
+bot('Aku belum paham maksudnya. Coba ketik “hitung bunga”, “daftar periksa”, “anggaran”, atau pilih menu di bawah.',MENU)};
+$('#f').onsubmit=e=>{e.preventDefault();const i=$('#in'),t=i.value.trim();if(!t)return;i.value='';me(t);route(t)};
+$('#th').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'};
+start();
+</script>
+</body>
+</html>
